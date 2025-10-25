@@ -1,0 +1,37 @@
+﻿@model IEnumerable<QL_NhanSuN.Models.tbl_Employee>
+
+@{
+    ViewBag.Title = "Index1";
+}
+
+
+
+<h2 style="text-align:center;">
+    Bảng EMPLOYEE - DEPARMENT 
+</h2>
+
+<table class="table">
+    <tr>
+        <th>Tên Nhân Viên</th>
+        <th>Giới Tính</th>
+        <th>Thành Phố</th>
+        <th>Ảnh</th>
+        <th>Mã Phòng</th>
+        <th>Phòng ban</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.Gender)</td>
+            <td>@Html.DisplayFor(modelItem => item.City)</td>
+            <td>
+                <img src="@Url.Content(item.Img)" style="width:80px;height:110px;object-fit:cover;" />
+            </td>
+            <td>@Html.DisplayFor(modelItem => item.Detld)</td>
+            <td>@(item.tbl_Deparment != null ? item.tbl_Deparment.Name : "Chưa có phòng ban")</td>
+        </tr>
+    }
+    </table>
